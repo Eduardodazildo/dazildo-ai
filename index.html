@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dazildo AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{background:#151d33;padding:22px;text-align:center;border-bottom:1px solid #34415d}
+header h1{color:#50e3a4;margin:0}
+header p{color:#aab5ca}
+main{padding:20px;max-width:600px;margin:auto}
+.card{background:#17223a;padding:20px;border-radius:15px;margin-bottom:16px;border:1px solid #34415d}
+h2{font-size:20px}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#16b981;color:#061b15;font-size:16px;font-weight:bold;margin-top:12px}
+textarea,input{width:100%;padding:13px;border-radius:9px;border:1px solid #52617c;background:#0b1020;color:white;margin-top:10px}
+textarea{min-height:100px}
+small{color:#aab5ca}
+footer{text-align:center;color:#aab5ca;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>DAZILDO AI</h1>
+<p>Sua criatividade com inteligência artificial</p>
+</header>
+<main>
+<div class="card">
+<h2>Bem-vindo ao Dazildo AI!</h2>
+<p>Crie conteúdos originais para suas redes sociais.</p>
+</div>
+<div class="card">
+<h2>🎬 Criar vídeos</h2>
+<textarea id="videoPrompt" placeholder="Descreva o vídeo que deseja criar..."></textarea>
+<button onclick="criar('vídeo')">Criar vídeo</button>
+</div>
+<div class="card">
+<h2>🖼️ Criar imagens</h2>
+<textarea id="imagePrompt" placeholder="Descreva a imagem que deseja criar..."></textarea>
+<button onclick="criar('imagem')">Criar imagem</button>
+</div>
+<div class="card">
+<h2>📁 Enviar fotos</h2>
+<input type="file" accept="image/*,video/*" multiple>
+<small>Escolha arquivos do seu celular.</small>
+</div>
+<div class="card">
+<h2>👤 Minha conta</h2>
+<input type="email" placeholder="Seu e-mail">
+<input type="password" placeholder="Sua senha">
+<button onclick="alert('O cadastro será ativado na próxima etapa!')">Cadastrar</button>
+</div>
+<div class="card">
+<h2>💰 Monetização</h2>
+<p>Área de monetização de conteúdos.</p>
+<small>Os recursos de ganhos serão ativados após a integração do sistema.</small>
+</div>
+<div class="card" id="resultado">
+<h2>✨ Resultado</h2>
+<p>Suas criações aparecerão aqui quando a inteligência artificial estiver conectada.</p>
+</div>
+</main>
+<footer>DAZILDO AI © 2026</footer>
+<script>
+function criar(tipo){
+ let campo = tipo === 'vídeo' ? 'videoPrompt' : 'imagePrompt';
+ let texto = document.getElementById(campo).value.trim();
+ if(!texto){alert('Escreva uma descrição primeiro!');return;}
+ document.getElementById('resultado').innerHTML =
+ '<h2>✨ Pedido preparado</h2><p>Tipo: '+tipo+
+ '</p><p>Descrição: '+texto.replace(/</g,'&lt;').replace(/>/g,'&gt;')+
+ '</p><small>A conexão com a inteligência artificial será feita na próxima etapa.</small>';
+}
+</script>
+</body>
+</html>
